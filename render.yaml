@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: face-attendance-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python init_db.py && gunicorn app:app
+    plan: free
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: RATELIMIT_STORAGE_URI
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: FACE_CONFIDENCE_THRESHOLD
+        value: "65"
+      - key: FACE_REQUIRED_SAMPLES
+        value: "20"
